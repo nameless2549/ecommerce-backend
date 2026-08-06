@@ -11,7 +11,6 @@ import java.util.Date;
 @Service
 public class JwtService {
 
-    private static final String SECRET_KEY = "019ed129-dbcd-4643-a0c9-41615ce77417";
 
     public String generateToken(String email) {
         return Jwts.builder()
