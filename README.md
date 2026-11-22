@@ -1,35 +1,86 @@
-# E-Commerce Backend System
+# 🛒 Java E-Commerce Backend REST API
 
-A robust and scalable E-Commerce Backend Rest API built from scratch during the summer bootcamp. This project demonstrates enterprise-level architecture, relational database management, data validation, and modern security implementations.
+A fully functional, enterprise-grade e-commerce backend system built from scratch using **Java 17** and **Spring Boot**. This project focuses on scalable layered architecture, transactional data integrity, and stateless API security.
 
-## 🚀 Tech Stack & Tools
-- **Language:** Java 17
-- **Framework:** Spring Boot 3.x
-- **Build Tool:** Gradle
-- **Database:** MySQL
-- **ORM:** Spring Data JPA / Hibernate
-- **Security:** Spring Security & JSON Web Token (JWT)
-- **Utilities:** Lombok, Jakarta Validation
+---
 
-## 🏗️ Architectural Layers
-The project follows a clean, decoupled layered architecture:
-- `model`: Maps Java objects to MySQL database tables with standard auditing (`BaseEntity`).
-- `dto`: Restricts direct database exposure via Request/Response Data Transfer Objects.
-- `repository`: Abstracts data access logic using Spring Data JPA.
-- `service`: Handles precise business rules, transactions (`@Transactional`), and logical workflows.
-- `controller`: Exposes endpoints outward through RESTful API design.
-- `config`: Handles security filters (`JwtAuthenticationFilter`) and custom bean configurations.
+## 🚀 Key Features
 
-## 🔒 Implemented Features
-1. **Product CRUD:** Full capability to manage product inventory.
-2. **User Management:** Secure user registration with **BCrypt** password hashing and request validation.
-3. **Cart & CartItems System:** Complex relational logic (`@OneToOne`, `@OneToMany`, `@ManyToOne`) managing unique user shopping carts and multi-item listings.
-4. **Order Processing:** Safe order execution that verifies availability, updates stock levels under data integrity controls, and flushes shopping carts upon success.
-5. **JWT Authentication:** Strict authorization filter that secures vital endpoints from unauthorized requests.
-6. **Global Exception Handling:** A centralized `@RestControllerAdvice` component providing structured error outputs to clean up user experience.
+* **Stateless Authentication & Authorization:** Secured REST endpoints using **Spring Security** and **JSON Web Tokens (JWT)** to manage user sessions and block unauthorized access.
+* **Relational Database Modeling:** Engineered complex entity relationships (`@OneToOne`, `@OneToMany`, `@ManyToOne`) with **Spring Data JPA / Hibernate** to synchronize user profiles, shopping carts, and order histories.
+* **Transactional Inventory Control:** Implemented real-time stock validation and automated inventory deduction inside `@Transactional` service layers to prevent overselling during checkout.
+* **Global Exception Handling & Validation:** Integrated input validation via **Jakarta Validation** constraints and built a centralized `@RestControllerAdvice` handler for clean, standardized JSON error responses.
 
-## 🛠️ How to Run
-1. Clone this repository.
-2. Setup a local MySQL schema named `ecommerce_db`.
-3. Configure your database username and password inside `src/main/resources/application.yaml`.
-4. Run the project through your preferred IDE or using `./gradlew bootRun`.
+---
+
+## 🛠️ Tech Stack
+
+* **Language:** Java 17
+* **Framework:** Spring Boot, Spring Security, Spring Data JPA
+* **Database:** MySQL
+* **Security:** JWT (JSON Web Token)
+* **Build Tool:** Gradle
+* **Utilities:** Lombok, Jakarta Validation, Git
+
+---
+
+## 🏗️ Architecture
+
+The application follows a clean, layered architecture to ensure separation of concerns and maintainability:
+* **Controller Layer:** Handles incoming HTTP requests, DTO mapping, and input validation.
+* **Service Layer:** Contains core business logic, inventory checks, and transaction management (`@Transactional`).
+* **Repository Layer:** Manages database interactions using Spring Data JPA.
+* **Security Layer:** Custom JWT filters and Spring Security configurations.
+
+---
+
+## ⚙️ Getting Started
+
+### Prerequisites
+* JDK 17 or higher
+* MySQL 8.0+
+* Gradle
+
+### Installation & Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com
+   cd ecommerce-backend
+   ```
+
+2. **Configure the database:**
+   Create a MySQL database and update `src/main/resources/application.properties` (or `.yml`) with your credentials:
+   ```properties
+   spring.datasource.url=jdbc:mysql://localhost:3306/ecommerce_db
+   spring.datasource.username=your_mysql_username
+   spring.datasource.password=your_mysql_password
+   jwt.secret=your_jwt_secret_key
+   ```
+
+3. **Build and run the application:**
+   ```bash
+   ./gradlew bootRun
+   ```
+
+---
+
+## 📌 API Endpoints Overview
+
+| Method | Endpoint | Description | Access |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Register a new user | Public |
+| `POST` | `/api/auth/login` | Authenticate user & get JWT | Public |
+| `GET` | `/api/products` | Retrieve all products | Public |
+| `POST` | `/api/cart/add` | Add item to user's cart | Authenticated |
+| `POST` | `/api/orders/checkout` | Place order & update stock | Authenticated |
+
+*(Note: Update the endpoint paths above to match your exact controller mappings.)*
+
+---
+
+## 👨‍💻 Author
+
+**Firudin Mammadov**
+* GitHub: [@firudinmammadov](https://github.com)
+* Email: fmemmedov21@std.beu.edu.az
