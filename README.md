@@ -76,11 +76,3 @@ The application follows a clean, layered architecture to ensure separation of co
 | `POST` | `/api/orders/checkout` | Place order & update stock | Authenticated |
 
 *(Note: Update the endpoint paths above to match your exact controller mappings.)*
-
----
-
-## 👨‍💻 Author
-
-**Firudin Mammadov**
-* GitHub: [@firudinmammadov](https://github.com)
-* Email: fmemmedov21@std.beu.edu.az
